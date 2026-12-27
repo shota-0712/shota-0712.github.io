@@ -1,0 +1,55 @@
+name: site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 20 * * 0" # 毎週月曜 5:17（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+
+jobs:
+  shoot:
+    if: github.event_name != 'push'
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run shoot
+      - name: 変わった画像を保存する
+        run: |
+          git add site/img
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "作品の画面を撮り直した"
+          git push
+
+  deploy:
+    needs: shoot
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.shoot.result == 'success') }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v5

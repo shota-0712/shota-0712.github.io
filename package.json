@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "shoot": "node scripts/shoot.mjs" },
+  "dependencies": { "playwright-core": "1.66.1" }
+}

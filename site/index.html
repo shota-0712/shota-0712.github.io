@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほりえ | Shota Horie</title>
+<meta name="description" content="Shota Horie のポートフォリオです。東京理科大学の大学院でデータサイエンスを学びながら、蕎麦屋のウェブマーケティングをしています。">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=STIX+Two+Math&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="stage">
+    <h1 class="sr">ほりえ Shota Horie</h1>
+    <canvas id="name" aria-hidden="true"></canvas>
+    <p class="who">Shota Horie<br>データサイエンス<br>東京理科大学 大学院<br>マーケティングサイエンス、因果推論、計量経済学、ベイズ統計</p>
+    <p class="hint" id="hint">※これは蕎麦です<br>※スライドすると啜れます</p>
+  </div>
+</header>
+<main id="main">
+  <svg id="noodle" aria-hidden="true"></svg>
+  <section class="works" aria-label="つくったもの">
+    <article class="work a">
+      <a class="pic" href="https://i-chi-bi.com"><img src="img/ichibi.jpg" width="1600" height="825" alt="一期一美のトップページ"></a>
+      <div class="txt"><h2><a href="https://i-chi-bi.com">一期一美</a></h2><p>2025年11月に家族で始めた、千葉県君津市の蕎麦屋<br>「十割蕎麦・創作酒場 一期一美」</p></div>
+    </article>
+    <article class="work b">
+      <a class="pic" href="https://meo.keyexpress.co.jp"><img src="img/reply.jpg" width="1600" height="825" alt="KeyExpress Reply のトップページ"></a>
+      <div class="txt"><h2><a href="https://meo.keyexpress.co.jp">KeyExpress Reply</a></h2><p>口コミ返信等のMEO対策を中心に集客とリピートを促進する、飲食店向けのプロダクト</p></div>
+    </article>
+    <article class="work c">
+      <div class="pic mmm">
+        <svg id="mmm" role="img" aria-label="週ごとの売上を、ベース、季節性、テレビ、ウェブ、チラシに分けた積み上げグラフ"></svg>
+        <div class="eq">
+          <span class="term y"><math><msub><mtext>Revenue</mtext><mrow><mi>t</mi></mrow></msub><mo>=</mo></math><small>売上</small></span>
+          <span class="term b"><math><mi>b</mi><mo>+</mo><msub><mtext>trend</mtext><mrow><mi>t</mi></mrow></msub></math><small>切片とトレンド</small></span>
+          <span class="term s"><math><mo form="infix" lspace="0" rspace=".28em">+</mo><msub><mtext>seas</mtext><mrow><mi>t</mi></mrow></msub></math><small>季節性</small></span>
+          <span class="term m"><math><mo form="infix" lspace="0" rspace=".28em">+</mo><munder><mo>∑</mo><mi>m</mi></munder><msub><mi>β</mi><mrow><mi>m</mi></mrow></msub><mtext>Hill</mtext><mo stretchy="false">(</mo><mtext>Adstock</mtext><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>,</mo><mi>m</mi></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mi>L</mi><mo>,</mo><mi>m</mi></mrow></msub><mo stretchy="false">)</mo><mo>;</mo><msub><mi>K</mi><mrow><mi>m</mi></mrow></msub><mo>,</mo><msub><mi>S</mi><mrow><mi>m</mi></mrow></msub><mo stretchy="false">)</mo></math><small>広告の効果（残存と飽和）</small></span>
+          <span class="term o"><math><mo form="infix" lspace="0" rspace=".28em">+</mo><munder><mo>∑</mo><mi>c</mi></munder><msub><mi>γ</mi><mrow><mi>c</mi></mrow></msub><msub><mi>d</mi><mrow><mi>t</mi><mo>,</mo><mi>c</mi></mrow></msub></math><small>その他の変数</small></span>
+          <span class="term e"><math><mo form="infix" lspace="0" rspace=".28em">+</mo><msub><mi>ε</mi><mrow><mi>t</mi></mrow></msub></math><small>ノイズ</small></span>
+        </div>
+      </div>
+      <div class="txt"><h2>MMM</h2><p>マーケティング・ミックス・モデリング。広告などのマーケティング施策の効果を、定量的に測る統計モデルです。</p><p>大学院ではマーケティングサイエンスを研究しています。特にMMMにおける内生性の課題に着目し、それを解決するモデルの開発に取り組んでいます。</p></div>
+    </article>
+    <article class="work d">
+      <a class="pic" href="https://pal-crepe.com"><img src="img/palcrepe.jpg" width="1600" height="825" alt="Pal crepe のトップページ"></a>
+      <div class="txt"><h2><a href="https://pal-crepe.com">Pal crepe</a></h2><p>姉が始めた米粉クレープ専門店 Pal crepe</p></div>
+    </article>
+    <article class="work e">
+      <a class="pic af" href="https://github.com/shota-0712/autofill-jp"><img src="img/autofill-after.jpg" width="1600" height="825" alt="AutoFill JP の自動入力ボタンを押して、応募フォームの8項目が埋まった画面"><img class="before" src="img/autofill-before.jpg" width="1600" height="825" alt=""></a>
+      <div class="txt"><h2><a href="https://github.com/shota-0712/autofill-jp">AutoFill JP</a></h2><p>一度入力した内容を覚えて、次から自動で埋めるChrome拡張機能です。<br>就活などのフォーム入力に使えます。</p></div>
+    </article>
+  </section>
+
+  <section class="me" aria-label="自己紹介">
+    <div class="me-in">
+      <p class="big">蕎麦屋の<br>マーケター。</p>
+      <p>専攻：マーケティングサイエンス、因果推論、計量経済学、ベイズ統計<br>資格：統計検定準1級 最優秀成績賞<br>GitHub：<a href="https://github.com/shota-0712">shota-0712</a><br>note：<a href="https://note.com/good_sage786">good_sage786</a><br>LinkedIn：<a href="https://www.linkedin.com/in/shota-horie/">shota-horie</a></p>
+    </div>
+    <div class="cup" id="cup">
+      <svg viewBox="0 0 400 330" aria-hidden="true"><path d="M20 62 62 292q4 26 34 26h208q30 0 34-26L380 62z" fill="#fff" stroke="var(--ink)" stroke-width="7"/><path d="M38 128h324M46 176h308M54 224h292" stroke="var(--stripe)" stroke-width="15"/></svg>
+    </div>
+  </section>
+</main>
+<script src="soba.js"></script>
+</body>
+</html>
