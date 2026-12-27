@@ -8,25 +8,43 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
   group: site
 
 jobs:
+  # 外部のサイトを開くので、読む権限だけで動かす
   shoot:
     if: github.event_name != 'push'
     runs-on: macos-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: npm ci
       - run: npm run shoot
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shots
+          path: site/img
+          retention-days: 1
+
+  save:
+    needs: shoot
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: shots
+          path: site/img
       - name: 変わった画像を保存する
         run: |
           git add site/img
@@ -37,9 +55,13 @@ jobs:
           git push
 
   deploy:
-    needs: shoot
-    if: ${{ !cancelled() && (github.event_name == 'push' || needs.shoot.result == 'success') }}
+    needs: save
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.save.result == 'success') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
