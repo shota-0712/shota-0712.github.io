@@ -21,7 +21,7 @@ async function shoot(browser, { file, url, title, hide }) {
   await writeFile(new URL(`../site/img/${file}.jpg`, import.meta.url), image);
 }
 
-const browser = await chromium.launch({ channel: "chrome" });
+const browser = await chromium.launch({ channel: "chrome", chromiumSandbox: true });
 const results = await Promise.allSettled(SITES.map((site) => shoot(browser, site)));
 await browser.close();
 
